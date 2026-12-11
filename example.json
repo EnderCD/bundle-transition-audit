@@ -1,0 +1,23 @@
+{
+  "budget": {"max_transition_bytes": 200, "max_stage_download_bytes": 120},
+  "stages": [
+    {"id": "boot", "roots": ["workshop"]},
+    {"id": "take-flight", "roots": ["hangar"]},
+    {"id": "return", "roots": ["workshop"], "unload_first": true}
+  ],
+  "baseline": {
+    "roots": {"workshop": ["workshop"], "hangar": ["hangar"]},
+    "bundles": {
+      "workshop": {"download_bytes": 100, "resident_bytes": 120, "depends_on": []},
+      "hangar": {"download_bytes": 110, "resident_bytes": 140, "depends_on": []}
+    }
+  },
+  "candidate": {
+    "roots": {"workshop": ["workshop"], "hangar": ["hangar"]},
+    "bundles": {
+      "workshop": {"download_bytes": 50, "resident_bytes": 60, "depends_on": ["shared"]},
+      "hangar": {"download_bytes": 60, "resident_bytes": 80, "depends_on": ["shared"]},
+      "shared": {"download_bytes": 50, "resident_bytes": 60, "depends_on": []}
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "budget": {
+    "max_transition_bytes": 367001600,
+    "max_stage_download_bytes": 104857600,
+    "cache_capacity_bytes": 100663296
+  },
+  "stages": [
+    {
+      "id": "boot",
+      "roots": [
+        "workshop"
+      ]
+    },
+    {
+      "id": "travel",
+      "roots": [
+        "hangar"
+      ]
+    },
+    {
+      "id": "unload",
+      "roots": []
+    },
+    {
+      "id": "return",
+      "roots": [
+        "workshop"
+      ]
+    }
+  ],
+  "baseline": {
+    "roots": {
+      "workshop": [
+        "workshop"
+      ],
+      "hangar": [
+        "hangar"
+      ]
+    },
+    "bundles": {
+      "workshop": {
+        "download_bytes": 79691776,
+        "resident_bytes": 199229440,
+        "depends_on": []
+      },
+      "hangar": {
+        "download_bytes": 92274688,
+        "resident_bytes": 241172480,
+        "depends_on": []
+      }
+    }
+  },
+  "candidate": {
+    "roots": {
+      "workshop": [
+        "workshop"
+      ],
+      "hangar": [
+        "hangar"
+      ]
+    },
+    "bundles": {
+      "workshop": {
+        "download_bytes": 46137344,
+        "resident_bytes": 94371840,
+        "depends_on": [
+          "common"
+        ]
+      },
+      "hangar": {
+        "download_bytes": 58720256,
+        "resident_bytes": 136314880,
+        "depends_on": [
+          "common"
+        ]
+      },
+      "common": {
+        "download_bytes": 33554432,
+        "resident_bytes": 104857600,
+        "depends_on": []
+      }
+    }
+  }
+}
